@@ -1,0 +1,23 @@
+[Unit]
+Description=Suno Formatter Telegram Bot
+After=network.target
+
+[Service]
+Type=simple
+User=your_username
+WorkingDirectory=/path/to/your/bot
+ExecStart=/usr/bin/python3 /path/to/your/bot/bot.py
+Restart=always
+RestartSec=10
+
+# Переменные окружения
+Environment=PYTHONPATH=/path/to/your/bot
+EnvironmentFile=/path/to/your/bot/.env
+
+# Логи
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=suno-bot
+
+[Install]
+WantedBy=multi-user.target

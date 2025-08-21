@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: suno-formatter-bot
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: python bot.py
+    plan: free
+    autoDeploy: false
+    envVars:
+      - key: TELEGRAM_TOKEN
+        sync: false
+      - key: ALLOWED_USERS  
+        sync: false
